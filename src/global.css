@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@import "uniwind";
+
+/* Same colors as the website (src/index.css), turned from oklch into hex for phones. */
+@layer theme {
+  :root {
+    @variant light {
+      --color-background: #fcfbf8;
+      --color-foreground: #121a16;
+      --color-card: #ffffff;
+      --color-card-foreground: #121a16;
+      --color-popover: #ffffff;
+      --color-popover-foreground: #121a16;
+      --color-primary: #04684d;
+      --color-primary-foreground: #fbfaf6;
+      --color-secondary: #edf3ee;
+      --color-secondary-foreground: #1e2a23;
+      --color-muted: #f0f1ec;
+      --color-muted-foreground: #636b64;
+      --color-accent: #d5f0e0;
+      --color-accent-foreground: #193429;
+      --color-destructive: #d02c2a;
+      --color-destructive-foreground: #fbfaf6;
+      --color-success: #2c965d;
+      --color-success-foreground: #fdfcf8;
+      --color-border: #dee1dc;
+      --color-input: #dee1dc;
+      --color-ring: #04684d;
+      --color-whatsapp: #1eab53;
+      --color-instagram: #e44a63;
+      --color-messenger: #1d84f5;
+      --color-call: #c66c00;
+    }
+    @variant dark {
+      --color-background: #030506;
+      --color-foreground: #fcfcfc;
+      --color-card: #090d0f;
+      --color-card-foreground: #fcfcfc;
+      --color-popover: #0b0f12;
+      --color-popover-foreground: #fcfcfc;
+      --color-primary: #00ce93;
+      --color-primary-foreground: #010603;
+      --color-secondary: #13191d;
+      --color-secondary-foreground: #f8f8f8;
+      --color-muted: #111417;
+      --color-muted-foreground: #acb2b7;
+      --color-accent: #11211a;
+      --color-accent-foreground: #e7fff3;
+      --color-destructive: #ff5453;
+      --color-destructive-foreground: #0a0302;
+      --color-success: #44d070;
+      --color-success-foreground: #010602;
+      --color-border: #252c32;
+      --color-input: #222a30;
+      --color-ring: #00ce93;
+      --color-whatsapp: #49d158;
+      --color-instagram: #ff648c;
+      --color-messenger: #00abff;
+      --color-call: #ff9b00;
+    }
+  }
+}
+
+@theme {
+  --radius: 14px;
+  --font-sans: WorkSans_400Regular;
+  --font-display: InstrumentSerif_400Regular;
+}
+
+/* Website helper classes */
+@utility surface-card {
+  background-color: var(--color-card);
+  border-width: 1px;
+  border-color: var(--color-border);
+  border-radius: 14px;
+}
+@utility font-display {
+  font-family: InstrumentSerif_400Regular;
+  font-weight: normal;
+}
+@utility shadow-xs {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Classes the app makes at run time from the website's classes (space-y-N -> gap-y-N, flex -> flex-row). */
+@source inline("gap-y-{0,px,0.5,1,1.5,2,2.5,3,3.5,4,5,6,7,8,10,12,14,16,20,24} gap-x-{0,px,0.5,1,1.5,2,2.5,3,3.5,4,5,6,7,8,10,12,14,16,20,24} flex-row w-full self-center opacity-{40,50,60,70}");

@@ -1,0 +1,31 @@
+# Builds the app in the cloud with Expo (no computer setup needed).
+# One-time setup: create a free account at expo.dev, make an access token
+# (expo.dev > Account settings > Access tokens) and save it in this repo as the
+# secret EXPO_TOKEN (GitHub > Settings > Secrets and variables > Actions).
+# Then: GitHub > Actions > "Build app" > Run workflow.
+name: Build app
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: android, ios or all
+        default: android
+      profile:
+        description: preview (test file to install) or production (for the stores)
+        default: preview
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: eas build --non-interactive --no-wait --platform ${{ inputs.platform }} --profile ${{ inputs.profile }}
