@@ -28,4 +28,6 @@ jobs:
           token: ${{ secrets.EXPO_TOKEN }}
       - run: npm ci
       - run: npx tsc --noEmit
+      # Links this repo to your Expo account (creates the Expo project the first time).
+      - run: eas init --non-interactive --force
       - run: eas build --non-interactive --no-wait --platform ${{ inputs.platform }} --profile ${{ inputs.profile }}
