@@ -34,13 +34,16 @@ if (Platform_isNative()) {
   g.window.localStorage = g.localStorage;
   g.sessionStorage = makeStorage(false);
   g.window.sessionStorage = g.sessionStorage;
-  g.window.location = g.window.location || {
-    origin: 'https://zivofly.app',
-    href: 'https://zivofly.app/',
-    pathname: '/',
-    search: '',
-    hash: '',
-  };
+  // Expo already makes window.location from the "origin" in app.json, and it can't be
+  // replaced (setting it throws and closes the app). Only fill it in when it is missing.
+  if (!g.window.location) {
+    try {
+      Object.defineProperty(g.window, 'location', {
+        configurable: true,
+        value: { origin: 'https://zivofly.app', href: 'https://zivofly.app/', pathname: '/', search: '', hash: '' },
+      });
+    } catch {}
+  }
   g.window.history = g.window.history || { replaceState() {}, pushState() {} };
   g.window.addEventListener = g.window.addEventListener || (() => {});
   g.window.removeEventListener = g.window.removeEventListener || (() => {});

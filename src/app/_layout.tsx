@@ -15,6 +15,9 @@ import { AppProvider, useApp } from '@/lib/appState';
 import { ThemeProvider, useTheme } from '@/lib/theme';
 import { usePushNotifications } from '@/lib/notifications';
 
+// Shows an error page instead of closing the app if a screen fails.
+export { ErrorBoundary } from 'expo-router';
+
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function RootStack() {
