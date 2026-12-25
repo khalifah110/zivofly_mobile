@@ -1,7 +1,7 @@
 // The website's header links (Channels, Agents, Inbox, Billing, Profile) as a bottom tab bar.
 import React from 'react';
 import { Tabs } from 'expo-router';
-import { Bot, Coins, Inbox, LayoutGrid, User as UserIcon } from 'lucide-react-native';
+import { Bot, Inbox, LayoutGrid, User as UserIcon } from 'lucide-react-native';
 import { useResolveClassNames } from 'uniwind';
 import { Header } from '@/components/Header';
 
@@ -24,7 +24,6 @@ export default function TabsLayout() {
       <Tabs.Screen name="dashboard" options={{ title: 'Channels', tabBarIcon: icon(LayoutGrid) }} />
       <Tabs.Screen name="agents" options={{ title: 'Agents', tabBarIcon: icon(Bot) }} />
       <Tabs.Screen name="inbox" options={{ title: 'Inbox', tabBarIcon: icon(Inbox) }} />
-      <Tabs.Screen name="billing" options={{ title: 'Billing', tabBarIcon: icon(Coins) }} />
       <Tabs.Screen name="profile" options={{ title: 'Profile', tabBarIcon: icon(UserIcon) }} />
     </Tabs>
   );

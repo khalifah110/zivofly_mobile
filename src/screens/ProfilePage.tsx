@@ -384,12 +384,6 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                 </Div>
               </Div>
 
-              <Btn
-                onPress={() => onNavigate('/billing')}
-                className="rounded-lg bg-card border border-border px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-accent transition-colors shadow-2xs cursor-pointer shrink-0"
-              >
-                Billing
-              </Btn>
             </Div>
           </Div>
         </Div>

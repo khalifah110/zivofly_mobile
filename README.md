@@ -21,7 +21,7 @@ It looks and works like the website (zivofly.app) and uses the same Supabase bac
 
 | Website | App |
 | --- | --- |
-| Channels, Agents, Inbox, Billing, Profile | Bottom tabs |
+| Channels, Agents, Inbox, Profile | Bottom tabs |
 | Agent page, Channel settings, Support | Open from those tabs |
 | Login / sign-up | First screen |
 | Connect a channel, Privacy, Terms, Reset password | Open the website in the phone's secure browser tab (Facebook and Google logins only work in a browser) |
@@ -42,3 +42,5 @@ Builds run on Expo's cloud from GitHub Actions: see `.github/workflows/build.yml
 
 - Phone notifications need `supabase/push_tokens.sql` applied (owner's yes) and an Expo project id (`eas init`).
 - Google sign-in needs `zivofly://**` added to Supabase > Authentication > URL configuration > Redirect URLs.
+
+**Website only (owner's choice):** connecting channels or Google, and Billing. The app shows "Connect on the zivofly.app website" in those places.

@@ -620,13 +620,6 @@ export const ChannelSettingsPage: React.FC<ChannelSettingsPageProps> = ({
             ) : (
               <Div className="flex shrink-0 flex-col sm:flex-row gap-2">
                 <Btn
-                  onPress={() => onNavigate(`/connect/${connection.channel}`)}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-95 transition-opacity cursor-pointer"
-                >
-                  <ZIcon as={RefreshCw} className="size-4" />
-                  <T>Reconnect {channelName}</T>
-                </Btn>
-                <Btn
                   onPress={handleOpenDeleteDialog}
                   disabled={isDeleting}
                   className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-2 text-sm font-medium text-destructive hover:bg-destructive hover:text-destructive-foreground transition-colors cursor-pointer disabled:opacity-50"

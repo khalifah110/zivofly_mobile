@@ -1,4 +1,5 @@
 // Ported from the website: src/pages/AgentDetailPage.tsx
+import { connectOnWebsiteOnly } from '@/lib/website';
 import { Div, T, Btn, Input, Icon as ZIcon } from '@/components/web';
 import { FileInput, Select, Option } from '@/components/webExtra';
 import React, { useState, useEffect, useRef } from 'react';
@@ -994,7 +995,8 @@ export const AgentDetailPage: React.FC<AgentDetailPageProps> = ({
                   returnTab: 'knowledge',
                 })
                   .then(({ authorizationUrl }) => {
-                    window.location.href = authorizationUrl;
+                    void authorizationUrl;
+      connectOnWebsiteOnly();
                   })
                   .catch((oauthErr: any) => {
                     toast.error(oauthErr?.message || 'Could not start Google Docs reconnect.');

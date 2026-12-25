@@ -16,7 +16,7 @@ import {
   setActiveWorkspaceId,
 } from '@/shared/lib/supabaseService';
 import { filterVisibleInboxConversations } from '@/shared/lib/hiddenInboxConversations';
-import { openWebsite } from '@/lib/website';
+import { connectOnWebsiteOnly, openWebsite } from '@/lib/website';
 
 type AppData = {
   isLoading: boolean;
@@ -56,11 +56,15 @@ export function useApp() {
 export function navigate(path: string) {
   const p = path.split('?')[0] || '/';
   // These pages stay on the website (Facebook and Google logins only work in a browser).
-  if (p.startsWith('/connect/') || ['/privacy', '/privacy-policy', '/terms', '/terms-of-service', '/reset-password'].includes(p)) {
+  if (p.startsWith('/connect/') || p === '/billing' || p === '/billing-tokens') {
+    connectOnWebsiteOnly(p.startsWith('/connect/') ? 'Connecting channels' : 'Billing');
+    return;
+  }
+  if (['/privacy', '/privacy-policy', '/terms', '/terms-of-service', '/reset-password'].includes(p)) {
     void openWebsite(path);
     return;
   }
-  if (p === '/' || p === '/billing-tokens') return router.navigate(p === '/' ? '/dashboard' : '/billing');
+  if (p === '/') return router.navigate('/dashboard');
   router.navigate(p as any);
 }
 

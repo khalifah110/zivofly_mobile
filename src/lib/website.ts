@@ -10,3 +10,9 @@ export async function openWebsite(path: string) {
     presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET,
   });
 }
+
+/** Connecting channels/Google and Billing are done on the website only (owner's choice). */
+export function connectOnWebsiteOnly(what = 'Connecting accounts') {
+  // Lazy import keeps this file free of UI code.
+  void import('sonner-native').then(({ toast }) => toast(`${what} is done on the zivofly.app website.`));
+}

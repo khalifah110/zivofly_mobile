@@ -1,9 +1,8 @@
 // Ported from the website: src/pages/DashboardPage.tsx
 import { Div, T, Btn, Icon as ZIcon } from '@/components/web';
 import React from 'react';
-import { ArrowRight, Settings } from 'lucide-react-native';
+import { Settings } from 'lucide-react-native';
 import { ChannelIcon } from '@/components/ChannelIcon';
-import { CHANNELS } from '@/shared/lib/channels';
 import { ChannelConnection } from '@/shared/types';
 interface DashboardPageProps {
   connections: ChannelConnection[];
@@ -12,42 +11,6 @@ interface DashboardPageProps {
 export const DashboardPage: React.FC<DashboardPageProps> = ({ connections, onNavigate }) => {
   return (
     <Div className="space-y-12">
-      {/* Top Header */}
-      <Div>
-        <T className="text-4xl font-normal tracking-tight text-foreground">What would you like to automate?</T>
-        <Div className="mt-2 text-muted-foreground">
-          Choose a channel. We handle the connection, the training and the replies.
-        </Div>
-      </Div>
-
-      {/* 5 Channel Selection Cards */}
-      <Div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {(['whatsapp', 'instagram', 'tiktok', 'call', 'messenger'] as const).map((key) => {
-          const channel = CHANNELS[key];
-          if (!channel) return null;
-          return (
-            <Btn
-              key={channel.key}
-              onPress={() => onNavigate(`/connect/${channel.key}`)}
-              className="surface-card flex flex-col justify-between p-6 text-left transition-all hover:border-border/80 hover:shadow-md group"
-            >
-              <Div>
-                <Div className="size-11 rounded-xl bg-accent flex items-center justify-center mb-4">
-                  <ChannelIcon channel={channel.key} size={22} />
-                </Div>
-                <T className="text-xl font-medium text-foreground">{channel.name}</T>
-                <Div className="mt-2 text-sm text-muted-foreground leading-relaxed">{channel.tagline}</Div>
-              </Div>
-
-              <Div className="mt-6 flex items-center gap-1.5 text-xs font-medium text-primary group-hover:translate-x-1 transition-transform">
-                <T>Connect</T>
-                <ZIcon as={ArrowRight} className="size-3.5" />
-              </Div>
-            </Btn>
-          );
-        })}
-      </Div>
-
       {/* Connected Accounts Section */}
       <Div className="space-y-4">
         <Div>
@@ -57,7 +20,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ connections, onNav
 
         {connections.length === 0 ? (
           <Div className="surface-card p-8 text-center text-sm text-muted-foreground">
-            Nothing connected yet. Pick a channel above to get started.
+            Nothing connected yet. Connect your channels on the zivofly.app website.
           </Div>
         ) : (
           <Div className="grid gap-3">
@@ -97,15 +60,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ connections, onNav
                   </Div>
 
                   <Div className="flex items-center gap-2">
-                    {(isWhatsApp || conn.channel === 'instagram') && !isConnected && (
-                      <Btn
-                        onPress={() => onNavigate(`/connect/${conn.channel}`)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:opacity-95 transition-opacity cursor-pointer"
-                      >
-                        <T>Reconnect</T>
-                        <ZIcon as={ArrowRight} className="size-3.5" />
-                      </Btn>
-                    )}
                     <Btn
                       onPress={() => onNavigate(`/channels/${conn.id}`)}
                       className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"

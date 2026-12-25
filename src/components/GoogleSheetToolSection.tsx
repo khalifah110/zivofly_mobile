@@ -1,4 +1,5 @@
 // Ported from the website: src/components/GoogleSheetToolSection.tsx
+import { WebsiteOnlyNote } from '@/components/WebsiteOnlyNote';
 import { Div, T, Btn, Icon as ZIcon } from '@/components/web';
 import React from 'react';
 import { FileSpreadsheet } from 'lucide-react-native';
@@ -40,13 +41,7 @@ export const GoogleSheetToolSection: React.FC<GoogleSheetToolSectionProps> = ({ 
           </Div>
         </Div>
 
-        <Btn
-          onPress={handleConnect}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-xs shrink-0 cursor-pointer"
-        >
-          <ZIcon as={FileSpreadsheet} className="size-4" />
-          <T>Connect to Google sheet</T>
-        </Btn>
+        <WebsiteOnlyNote />
       </Div>
     </Div>
   );

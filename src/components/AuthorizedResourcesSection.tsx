@@ -1,4 +1,5 @@
 // Ported from the website: src/components/AuthorizedResourcesSection.tsx
+import { WebsiteOnlyNote } from '@/components/WebsiteOnlyNote';
 import { Div, T, Btn, Icon as ZIcon } from '@/components/web';
 import { Checkbox, openLink } from '@/components/webExtra';
 import React, { useEffect } from 'react';
@@ -325,14 +326,7 @@ export const AuthorizedResourcesSection: React.FC<AuthorizedResourcesSectionProp
               <ZIcon as={RefreshCw} className={`size-3.5 ${isLoadingResources ? 'animate-spin' : ''}`} />
             </Btn>
             {needsScopeReauth ? (
-              <Btn
-                onPress={onConnectService}
-                disabled={isBusyConnectingOrDisconnecting}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-amber-700 transition-colors shadow-xs cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                <ZIcon as={RefreshCw} className="size-3.5" />
-                <T>{copy.reconnectButtonLabel}</T>
-              </Btn>
+              <WebsiteOnlyNote />
             ) : (
               <Btn
                 onPress={onSelectResources}
@@ -364,14 +358,7 @@ export const AuthorizedResourcesSection: React.FC<AuthorizedResourcesSectionProp
               </T>
             </Div>
           </Div>
-          <Btn
-            disabled={isBusyConnectingOrDisconnecting}
-            onPress={onConnectService}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700 transition-colors shrink-0 cursor-pointer disabled:opacity-50"
-          >
-            <ZIcon as={RefreshCw} className="size-3.5" />
-            <T>{copy.reconnectButtonLabel}</T>
-          </Btn>
+          <WebsiteOnlyNote />
         </Div>
       )}
 
@@ -403,14 +390,7 @@ export const AuthorizedResourcesSection: React.FC<AuthorizedResourcesSectionProp
           </Div>
           <Div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
             {showErrorReconnect && status === 'connected' && !needsScopeReauth && (
-              <Btn
-                disabled={isBusyConnectingOrDisconnecting}
-                onPress={onConnectService}
-                className="inline-flex items-center gap-1 rounded-lg bg-amber-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-amber-700 transition-colors cursor-pointer disabled:opacity-50"
-              >
-                <ZIcon as={RefreshCw} className="size-3" />
-                <T>{copy.reconnectButtonLabel}</T>
-              </Btn>
+              <WebsiteOnlyNote />
             )}
             <Btn
               onPress={onClearError}
@@ -426,13 +406,7 @@ export const AuthorizedResourcesSection: React.FC<AuthorizedResourcesSectionProp
       {status === 'disconnected' && (
         <Div className="rounded-xl border border-dashed border-border bg-muted/30 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <T className="text-xs text-muted-foreground">{copy.disconnectedPrompt}</T>
-          <Btn
-            disabled={isBusyConnectingOrDisconnecting}
-            onPress={onConnectService}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-accent transition-colors shrink-0 cursor-pointer disabled:opacity-50"
-          >
-            <T>{copy.connectButtonLabel}</T>
-          </Btn>
+          <WebsiteOnlyNote />
         </Div>
       )}
 
@@ -448,14 +422,7 @@ export const AuthorizedResourcesSection: React.FC<AuthorizedResourcesSectionProp
               <T className="text-[11px] text-amber-700/90 dark:text-amber-300/90">{copy.expiredDescription}</T>
             </Div>
           </Div>
-          <Btn
-            disabled={isBusyConnectingOrDisconnecting}
-            onPress={onConnectService}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700 transition-colors shrink-0 cursor-pointer disabled:opacity-50"
-          >
-            <ZIcon as={RefreshCw} className="size-3.5" />
-            <T>{copy.reconnectButtonLabel}</T>
-          </Btn>
+          <WebsiteOnlyNote />
         </Div>
       )}
 

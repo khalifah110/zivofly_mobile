@@ -1,4 +1,5 @@
 // Ported from the website: src/components/GoogleSheetTabsSelector.tsx
+import { WebsiteOnlyNote } from '@/components/WebsiteOnlyNote';
 import { Div, T, Btn, Icon as ZIcon } from '@/components/web';
 import { Checkbox } from '@/components/webExtra';
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
@@ -288,14 +289,7 @@ export const GoogleSheetTabsSelector: React.FC<GoogleSheetTabsSelectorProps> = (
 
             <Div className="flex items-center gap-1.5 shrink-0">
               {actionError.reconnectRequired && (
-                <Btn
-                  disabled={isBusyConnectingOrDisconnecting}
-                  onPress={onReconnectSheets}
-                  className="inline-flex items-center gap-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  <ZIcon as={RefreshCw} className="size-3" />
-                  <T>Reconnect Sheets</T>
-                </Btn>
+                <WebsiteOnlyNote />
               )}
               {actionError.shouldRefreshTabs && (
                 <Btn

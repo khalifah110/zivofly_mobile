@@ -1,4 +1,6 @@
 // Ported from the website: src/components/GoogleWorkspaceSection.tsx
+import { connectOnWebsiteOnly } from '@/lib/website';
+import { WebsiteOnlyNote } from '@/components/WebsiteOnlyNote';
 import { Div, T, Btn, Icon as ZIcon } from '@/components/web';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
@@ -450,7 +452,8 @@ export const GoogleWorkspaceSection: React.FC<GoogleWorkspaceSectionProps> = ({
       });
 
       // Redirect browser to Google OAuth authorization URL returned by the Edge Function
-      window.location.href = authorizationUrl;
+      void authorizationUrl;
+      connectOnWebsiteOnly();
     } catch (err: any) {
       setConnectingService(null);
       const errMsg = err?.message || `Could not start Google OAuth for ${appName}. Please try again.`;
@@ -752,42 +755,10 @@ export const GoogleWorkspaceSection: React.FC<GoogleWorkspaceSectionProps> = ({
                                   : 'Error'}
                               </T>
                             </Div>
-                            <Btn
-                              disabled={isBusy}
-                              onPress={() => handleConnect(app.key, app.name)}
-                              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 active:bg-emerald-800 transition-colors shadow-xs cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-                            >
-                              {isThisConnecting ? (
-                                <>
-                                  <ZIcon as={Loader2} className="size-3.5 animate-spin" />
-                                  <T>Connecting…</T>
-                                </>
-                              ) : (
-                                <>
-                                  <ZIcon as={RefreshCw} className="size-3.5" />
-                                  <T>Reconnect to {app.name}</T>
-                                </>
-                              )}
-                            </Btn>
+                            <WebsiteOnlyNote />
                           </Div>
                         ) : (
-                          <Btn
-                            disabled={isBusy}
-                            onPress={() => handleConnect(app.key, app.name)}
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 active:bg-emerald-800 transition-colors shadow-xs cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-                          >
-                            {isThisConnecting ? (
-                              <>
-                                <ZIcon as={Loader2} className="size-3.5 animate-spin" />
-                                <T>Connecting to {app.name}…</T>
-                              </>
-                            ) : (
-                              <>
-                                <LogoComponent className="size-3.5" />
-                                <T>Connect to {app.name}</T>
-                              </>
-                            )}
-                          </Btn>
+                          <WebsiteOnlyNote />
                         )}
                       </Div>
                     </Div>
