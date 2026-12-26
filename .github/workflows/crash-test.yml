@@ -38,4 +38,5 @@ jobs:
             adb shell monkey -p app.zivofly.mobile -c android.intent.category.LAUNCHER 1
             sleep 30
             echo "===== APP RUNNING? =====" ; adb shell pidof app.zivofly.mobile || echo "NOT RUNNING"
-            echo "===== CRASH LOG =====" ; adb logcat -d | grep -E "AndroidRuntime|ReactNativeJS|FATAL|Exception|Error|expo|Hermes" | head -300
+            echo "===== SCREEN TEXT =====" ; adb shell uiautomator dump /sdcard/ui.xml >/dev/null; adb shell cat /sdcard/ui.xml | grep -o 'text="[^"]*"' | head -60
+            echo "===== CRASH LOG =====" ; adb logcat -d | grep -E "AndroidRuntime|ReactNativeJS|FATAL" | head -200

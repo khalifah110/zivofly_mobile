@@ -29,11 +29,14 @@ function makeStorage(persist: boolean): Storage {
 
 const g: any = globalThis as any;
 if (Platform_isNative()) {
-  g.window = g.window || g;
-  g.localStorage = makeStorage(true);
-  g.window.localStorage = g.localStorage;
-  g.sessionStorage = makeStorage(false);
-  g.window.sessionStorage = g.sessionStorage;
+  // On phones `window` already exists and can't be replaced (setting it closes the app).
+  if (typeof g.window === 'undefined') {
+    try {
+      g.window = g;
+    } catch {}
+  }
+  setIfMissing(g, 'localStorage', makeStorage(true), true);
+  setIfMissing(g, 'sessionStorage', makeStorage(false), true);
   // Expo already makes window.location from the "origin" in app.json, and it can't be
   // replaced (setting it throws and closes the app). Only fill it in when it is missing.
   if (!g.window.location) {
@@ -44,9 +47,17 @@ if (Platform_isNative()) {
       });
     } catch {}
   }
-  g.window.history = g.window.history || { replaceState() {}, pushState() {} };
-  g.window.addEventListener = g.window.addEventListener || (() => {});
-  g.window.removeEventListener = g.window.removeEventListener || (() => {});
+  setIfMissing(g.window, 'history', { replaceState() {}, pushState() {} });
+  setIfMissing(g.window, 'addEventListener', () => {});
+  setIfMissing(g.window, 'removeEventListener', () => {});
+}
+
+// Some globals are read-only on phones; setting them throws and closes the app.
+function setIfMissing(obj: any, key: string, value: any, always = false) {
+  if (!always && obj[key]) return;
+  try {
+    obj[key] = value;
+  } catch {}
 }
 
 function Platform_isNative() {
