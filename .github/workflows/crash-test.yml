@@ -1,0 +1,41 @@
+# Builds the Android app on GitHub, opens it on a test phone (emulator) and prints
+# the phone's crash report. Used to find why the app closes on start.
+name: Test app on emulator
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: 17
+      - run: npm ci
+      - run: npx expo prebuild --platform android --no-install
+        env:
+          CI: 1
+      - run: ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon
+        working-directory: android
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            adb install android/app/build/outputs/apk/release/app-release.apk
+            adb logcat -c
+            adb shell monkey -p app.zivofly.mobile -c android.intent.category.LAUNCHER 1
+            sleep 30
+            echo "===== APP RUNNING? =====" ; adb shell pidof app.zivofly.mobile || echo "NOT RUNNING"
+            echo "===== CRASH LOG =====" ; adb logcat -d | grep -E "AndroidRuntime|ReactNativeJS|FATAL|Exception|Error|expo|Hermes" | head -300
